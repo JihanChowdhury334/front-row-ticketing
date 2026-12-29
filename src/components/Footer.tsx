@@ -1,7 +1,7 @@
 const LINKS = [
   ["Source code", "https://github.com/JihanChowdhury334/front-row-ticketing"],
   ["API description", "/openapi.json"],
-  ["LinkedIn", "https://www.linkedin.com/in/jihan-chowdhury-aa6506292/"],
+  ["LinkedIn", "https://www.linkedin.com/in/jihanchowdhury334/"],
 ] as const;
 
 export default function Footer() {
