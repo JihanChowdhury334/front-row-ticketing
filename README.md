@@ -1,5 +1,10 @@
 # Front Row: tickets for events with limited seats
 
+> **This project used to be a library platform.** It began in October 2025 as a library
+> lending app (repository name `nextjs-libary-platform`) and was redesigned in December
+> 2026 as event ticketing. The locking and waitlist rules carried over; the pages, the
+> tables and the API are new. The library version is still in the commit history.
+
 An event has a fixed number of seats, and two people can reach for the last one at
 the same instant. Front Row is a ticketing app built around that moment. One of
 them gets the seat, the other is told it is sold out and can join a waitlist. When
@@ -13,10 +18,6 @@ NextAuth and Playwright.
 - **[API description](public/openapi.json)**: OpenAPI 3.1, checked against the running app in CI
 
 ![My tickets, with a seat on hold from the waitlist, a place in line and two tickets](screenshots/my-tickets.png)
-
-The project began in October 2025 as a library lending app, where the scarce thing
-was a copy of a book. It was redesigned in December 2026 as event ticketing. The
-locking and the waitlist rules carried over; the pages, the tables and the API are new.
 
 The events, hosts, venues and people in the screenshots are made-up sample data. No
 payments are taken.
