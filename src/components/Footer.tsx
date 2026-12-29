@@ -1,5 +1,5 @@
 const LINKS = [
-  ["Source code", "https://github.com/JihanChowdhury334/front-row-ticketing"],
+  ["Source code", "https://github.com/JihanChowdhury334/nextjs-libary-platform"],
   ["API description", "/openapi.json"],
   ["LinkedIn", "https://www.linkedin.com/in/jihanchowdhury334/"],
 ] as const;
