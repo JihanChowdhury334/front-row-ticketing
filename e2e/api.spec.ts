@@ -80,3 +80,13 @@ test("only staff can add an event, and nothing personal is public", async ({ req
   const added = await expectDocumented(await request.post("/api/events", { data }), "POST /api/events", 201);
   expect(added.data.event).toMatchObject({ seatsFree: 2, startsAt: "2099-06-01T23:30:00.000Z" });
 });
+
+test("only the scheduler can run the expired holds job", async ({ request }) => {
+  const run = (authorization?: string) =>
+    request.get("/cron/expire-holds", { headers: authorization ? { authorization } : {} });
+  expect((await run()).status()).toBe(401);
+  expect((await run("Bearer undefined")).status()).toBe(401);
+  const done = await run("Bearer e2e-only-cron-secret");
+  expect(done.status()).toBe(200);
+  expect(await done.json()).toEqual({ data: { released: 0 } });
+});

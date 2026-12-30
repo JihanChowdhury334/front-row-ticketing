@@ -26,6 +26,7 @@ export default defineConfig({
     env: {
       NEXTAUTH_URL: baseURL,
       NEXTAUTH_SECRET: process.env.NEXTAUTH_SECRET || "e2e-only-secret",
+      CRON_SECRET: "e2e-only-cron-secret",
     },
   },
 });

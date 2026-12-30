@@ -95,13 +95,14 @@ tests cover that one.
 
 ## Decision 3: expire holds when someone looks
 
-There is no timer. Each write to an event first expires that event's overdue holds,
+The rules do not depend on a timer. Each write to an event first expires that event's overdue holds,
 inside the same lock, and opening an event page or the tickets page sweeps any others
 that are due. A stale hold therefore cannot affect a decision, even if no background job
 has ever run.
 
 The gap is the event list. It can show an event as sold out until someone opens one.
-`npm run db:expire-holds` closes that gap when run from a scheduler.
+A scheduled job narrows that gap: on Vercel, `vercel.json` calls `/cron/expire-holds`
+three times a day. Elsewhere, run `npm run db:expire-holds` from any scheduler.
 
 ## Decision 4: the start time closes everything
 
