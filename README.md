@@ -1,7 +1,7 @@
 # Front Row: tickets for events with limited seats
 
 > **This project used to be a library platform.** It began in October 2025 as a library
-> lending app (repository name `nextjs-libary-platform`) and was redesigned in December
+> lending app (this repository was then called `nextjs-libary-platform`) and was redesigned in December
 > 2026 as event ticketing. The locking and waitlist rules carried over; the pages, the
 > tables and the API are new. The library version is still in the commit history.
 
@@ -14,6 +14,7 @@ offered to the next.
 Built with Next.js 15 (App Router), React 19, TypeScript, PostgreSQL 16, Drizzle ORM,
 NextAuth and Playwright.
 
+- **[Live site](https://nextjs-university-library-ten.vercel.app)**: sign up and claim a ticket; every event is made up
 - **[Design notes](docs/DESIGN.md)**: who gets the seat, the locking, and what was rejected
 - **[API description](public/openapi.json)**: OpenAPI 3.1, checked against the running app in CI
 
@@ -66,7 +67,7 @@ double click or a retried request frees one seat, not two.
 
 ```bash
 npm test              # 41 tests against a real Postgres database
-npm run test:e2e      # 10 browser and HTTP tests against a production build
+npm run test:e2e      # 11 browser and HTTP tests against a production build
 ```
 
 | Test | What it checks |
@@ -163,6 +164,11 @@ Then set `DATABASE_URL` in the host's settings and deploy. The seed script asks 
 `SEED_PASSWORD` on any database that is not local, and stops if there are accounts in it
 already. On Vercel a production build stops when the ticketing tables are missing, so
 the previous version stays live.
+
+Set `CRON_SECRET` to a long random string as well. `vercel.json` calls
+`/cron/expire-holds` three times a day to pass on held seats nobody claimed, and the
+route refuses any caller without that secret. The regular queries also help keep a free
+Supabase database from being paused for inactivity.
 
 | Script | What it does |
 |---|---|
