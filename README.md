@@ -1,7 +1,7 @@
 # Front Row: tickets for events with limited seats
 
 > **This project used to be a library platform.** It began in October 2025 as a library
-> lending app (repository name `nextjs-libary-platform`) and was redesigned in December
+> lending app (this repository was then called `nextjs-libary-platform`) and was redesigned in December
 > 2026 as event ticketing. The locking and waitlist rules carried over; the pages, the
 > tables and the API are new. The library version is still in the commit history.
 
